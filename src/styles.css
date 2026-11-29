@@ -136,3 +136,6 @@ body,.app{background:var(--bg);color:var(--dark)}
 .q3-table small {display:block;font-weight:400;color:#526660;line-height:1.7;margin-top:.25rem}
 .q3-table td {white-space:nowrap;font-variant-numeric:tabular-nums}
 .q3-table td:nth-child(4) {font-weight:700;color:#006b54}
+
+.overview-reports > section:only-of-type {grid-column:1 / -1}
+.workflow-panel .flow-area {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
