@@ -128,3 +128,11 @@ body,.app{background:var(--bg);color:var(--dark)}
 .objective {margin-block:1.25rem}
 .objective > h3 {border-inline-start:4px solid #008f78;padding-inline-start:.65rem}
 .kr-formula {display:block;border-top:1px solid #dae7e3;margin-top:.75rem;padding-top:.5rem;line-height:1.8}
+.q3-scroll {overflow-x:auto;margin-block:1rem;border:1px solid #cee1da;border-radius:.75rem}
+.q3-table {border-collapse:collapse;width:100%;min-width:44rem;background:white}
+.q3-table th,.q3-table td {padding:.75rem;text-align:start;border-bottom:1px solid #dbe8e2}
+.q3-table thead th {background:#164b43;color:white;white-space:nowrap}
+.q3-table .q3-objective {background:#e1f2e9;color:#164b43}
+.q3-table small {display:block;font-weight:400;color:#526660;line-height:1.7;margin-top:.25rem}
+.q3-table td {white-space:nowrap;font-variant-numeric:tabular-nums}
+.q3-table td:nth-child(4) {font-weight:700;color:#006b54}

@@ -3,7 +3,7 @@ type Row = (string | number | null)[];
 import {formatNumber as format} from './number';
 const colors = ['#008f87','#40565e','#e4a12d','#c65d60'];
 
-export function ReportPanels({source,rows}:{source:string;rows:Row[]}) {
+export function ReportPanels({source,rows,table=false}:{source:string;rows:Row[];table?:boolean}) {
   if(!rows.length) return null;
   if(source==='cpl-q3') {
     const groups = new Map<string, Row[]>();
@@ -19,6 +19,19 @@ export function ReportPanels({source,rows}:{source:string;rows:Row[]}) {
       const n = Number(raw.replace(/%$/, ''));
       return Number.isFinite(n) ? format(n) + (raw.endsWith('%') ? '٪' : '') : raw;
     }
+    if (table) return <div className="q3-scroll" tabIndex={0} role="region" aria-label="جدول نتایج کلیدی فصل سوم">
+      <table className="q3-table">
+        <thead><tr>{['کد','نتیجه کلیدی و روش محاسبه','خط پایه','مقدار فعلی','هدف فصل','پیشرفت'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        {Array.from(groups, ([objective, items]) => <tbody key={objective}>
+          <tr><th className="q3-objective" scope="rowgroup" colSpan={6}>{objective}</th></tr>
+          {items.map(row => <tr key={String(row[0])+row[1]}>
+            <td><bdi dir="ltr">{row[0]}</bdi></td>
+            <th scope="row">{row[1]}<small>روش محاسبه · {metadata[String(row[0])]?.formula ?? 'در منبع ثبت نشده است'}</small></th>
+            {[2,4,3,5].map(index => <td key={index}><bdi>{value(row[index])}</bdi></td>)}
+          </tr>)}
+        </tbody>)}
+      </table>
+    </div>;
     return <>{Array.from(groups, ([objective, items]) => <section key={objective} className="objective">
       <h3>{objective}</h3><div className="okr-tiles">{items.map(row => {
         const progress = parseFloat(String(row[5]));

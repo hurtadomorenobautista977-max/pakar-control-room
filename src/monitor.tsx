@@ -136,7 +136,7 @@ export default function SheetMonitor({initialSource='content'}:{initialSource?:s
           {invalidRange&&<small role="status">بازه معتبر نیست. تاریخ را مانند ۱۴۰۵/۰۸/۰۱ وارد کنید.</small>}
           {skipped>0&&<small>{fmt(skipped)} ردیف فاقد تاریخ قابل تشخیص از بازه کنار گذاشته شد.</small>}
         </div>}
-        <ReportPanels source={source} rows={datedRows}/>
+        <ReportPanels table source={source} rows={datedRows}/>
         {source!=='cpl-q3'&&<><div className="monitor-stats">{[[source==='content'?'کل موارد تقویم محتوا':source==='blog'?'کل مطالب بلاگ':'تعداد ردیف‌های گزارش',fmt(datedRows.length)],...numbers(source,datedRows)].map(([key,value])=><div key={key}><span>{key}</span><strong>{value}</strong></div>)}</div>
         {(source==='content'||source==='blog')&&<EditorialCharts key={source} source={source} rows={datedRows}/>}
         {source==='sms'&&<SmsCharts rows={datedRows}/>}
