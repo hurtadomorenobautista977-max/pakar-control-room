@@ -7,7 +7,7 @@ type Feed={source:string;payload:{rows:Cell[][]}|null};
 type Row=Record<string,string>;
 type Kind='calls'|'members'|'opportunities';
 const norm=(s:string)=>s.replace(/^\uFEFF/,'').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)&15)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,' ').trim();
-const fmt=(n:number)=>n.toLocaleString('fa-IR');
+import {formatNumber as fmt} from './number';
 const get=(row:Row,...keys:string[])=>keys.map(k=>row[k]).find(Boolean)??'';
 const member=(r:Row)=>{
   const id=get(r,'شناسه عضو','شناسه کاربر','member_id');

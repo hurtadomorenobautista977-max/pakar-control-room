@@ -125,3 +125,6 @@ body,.app{background:var(--bg);color:var(--dark)}
 .monitor-stats>div{border-top-color:#00b15f;border-radius:14px}
 .okr-track i,.day-bar i,.topbar nav>button.active:after{background:#00b15f}
 .overview-reports h2,.okr-tiles strong,.monitor-stats strong{color:#073b32}
+.objective {margin-block:1.25rem}
+.objective > h3 {border-inline-start:4px solid #008f78;padding-inline-start:.65rem}
+.kr-formula {display:block;border-top:1px solid #dae7e3;margin-top:.75rem;padding-top:.5rem;line-height:1.8}

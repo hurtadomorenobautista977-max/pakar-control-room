@@ -28,7 +28,7 @@ const notices:Record<string,string>={
   requests:'وضعیت پرداخت از تیک شیت گرفته شده است. جمع مبالغ فقط شامل درخواست‌های دارای عنوان و مبلغ معتبر است.',
   settlements:'مبالغ به تومان‌اند. اختلاف تیک و متن وضعیت با برچسب مغایرت نمایش داده می‌شود.'
 };
-const fmt=(n:number)=>n.toLocaleString('fa-IR',{maximumFractionDigits:2});
+import {formatNumber as fmt} from './number';
 const stamp=(s:string)=>new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'}).format(new Date(s));
 const pageSize=15;
 
@@ -121,6 +121,7 @@ export default function SheetMonitor({initialSource='content'}:{initialSource?:s
     {group.keys.length>1&&<div className="filter-row monitor-tabs monitor-sources">{group.keys.map(k=><button key={k} className={k===source?'active':''} onClick={()=>select(k)}>{titles[k]}{feeds.find(f=>f.source===k)?.failed?' ⚠':''}</button>)}</div>}
     <div className="monitor-body">
       {message&&<p role="status" className="monitor-message">{message}</p>}
+      <h2>گزارش {titles[source]}</h2>
       <div className="monitor-meta">
         <span>{feed?.successful_at?'آخرین دریافت موفق · '+stamp(feed.successful_at):'آخرین دریافت موفق ثبت نشده است'}</span>
         {payload?.url&&<a className="text-button" target="_blank" rel="noreferrer" href={payload.url}>باز کردن تب منبع <ArrowUpLeft size={14}/></a>}
@@ -136,7 +137,7 @@ export default function SheetMonitor({initialSource='content'}:{initialSource?:s
           {skipped>0&&<small>{fmt(skipped)} ردیف فاقد تاریخ قابل تشخیص از بازه کنار گذاشته شد.</small>}
         </div>}
         <ReportPanels source={source} rows={datedRows}/>
-        <div className="monitor-stats">{[['تعداد ردیف‌های قابل نمایش',fmt(datedRows.length)],...numbers(source,datedRows)].map(([key,value])=><div key={key}><span>{key}</span><strong>{value}</strong></div>)}</div>
+        {source!=='cpl-q3'&&<><div className="monitor-stats">{[[source==='content'?'کل موارد تقویم محتوا':source==='blog'?'کل مطالب بلاگ':'تعداد ردیف‌های گزارش',fmt(datedRows.length)],...numbers(source,datedRows)].map(([key,value])=><div key={key}><span>{key}</span><strong>{value}</strong></div>)}</div>
         {(source==='content'||source==='blog')&&<EditorialCharts key={source} source={source} rows={datedRows}/>}
         {source==='sms'&&<SmsCharts rows={datedRows}/>}
         {analytical&&<details className="monitor-details"><summary>جزئیات ردیف‌های شیت</summary></details>}
@@ -145,12 +146,12 @@ export default function SheetMonitor({initialSource='content'}:{initialSource?:s
         <div className="monitor-table" tabIndex={0} aria-label={payload.title}><table>
           <thead><tr>{payload.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
           <tbody>{rows.slice(currentPage*pageSize,(currentPage+1)*pageSize).map((row,i)=><tr key={currentPage*pageSize+i}>
-            {row.map((cell,j)=><td key={j}>{typeof cell==='number'?fmt(cell):cell||'—'}</td>)}
+            {row.map((cell,j)=><td key={j}>{typeof cell==='number'?fmt(cell):String(cell||'—').replaceAll('٫','.')}</td>)}
           </tr>)}</tbody>
         </table></div>
         {rows.length===0&&<p className="monitor-notice">ردیفی برای نمایش وجود ندارد.</p>}
         {maxPage>0&&<div className="monitor-pages"><button className="secondary" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>قبلی</button><span>{fmt(currentPage+1)} از {fmt(maxPage+1)}</span><button className="secondary" disabled={currentPage===maxPage} onClick={()=>setPage(currentPage+1)}>بعدی</button></div>}
-        </div>
+        </div></>}
       </> : <div className="loading">{loading?'در حال دریافت اطلاعات…':'داده‌ای برای نمایش در این تب موجود نیست.'}</div>}
     </div>
   </section>;

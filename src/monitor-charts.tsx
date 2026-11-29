@@ -1,6 +1,6 @@
 import {useState} from 'react';
 type Cell=string|number|null;
-const fmt=(n:number)=>n.toLocaleString('fa-IR',{maximumFractionDigits:2});
+import {formatNumber as fmt} from './number';
 const colors=['#007c5c','#7652c8','#187bb1','#cb5c25','#bc3971','#547531','#5869bc','#a26515'];
 const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
 const clean=(value:Cell)=>String(value??'').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)&15)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,' ').trim();
